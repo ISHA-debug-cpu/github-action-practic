@@ -1,0 +1,22 @@
+name: Auto Linter
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - '**.py'
+      - 'src/**'
+  workflow_dispatch:
+
+jobs:
+  code-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v7
+
+      - name: Install Linter
+        run: pip install ruff
+
+      - name: Check the files for linting
+        run: ruff check .
